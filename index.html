@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>CBT Level 3 – Real Trap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background:#000;
+    color:#fff;
+    font-family: Arial, sans-serif;
+    width:100vw;
+    height:100vh;
+    overflow:hidden;
+  }
+  .wrap {
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:6vw;
+  }
+  .hidden { display:none; }
+
+  .title {
+    font-size:4.8vw;
+    margin-bottom:3vh;
+  }
+
+  .question {
+    font-size:4.2vw;
+    line-height:1.4;
+    margin-bottom:4vh;
+  }
+
+  .option {
+    border:2px solid #fff;
+    padding:1.5vh 4vw;
+    margin:1.5vh 0;
+    width:80%;
+    cursor:pointer;
+    font-size:3.8vw;
+  }
+
+  .option:hover {
+    background:#fff;
+    color:#000;
+  }
+
+  .wrong {
+    color:#ff3b3b;
+    font-size:4.5vw;
+    font-weight:bold;
+  }
+
+  .explain {
+    font-size:3.8vw;
+    line-height:1.4;
+    margin-top:3vh;
+  }
+
+  .cta {
+    margin-top:4vh;
+    font-size:4vw;
+    font-weight:bold;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap" id="screen1">
+  <div class="title">Jawab cepat.</div>
+  <div class="question">
+    Semua kucing adalah hewan.<br>
+    Semua hewan membutuhkan oksigen.<br><br>
+    Apakah semua kucing membutuhkan oksigen?
+  </div>
+
+  <div class="option" onclick="wrong()">A. Ya</div>
+  <div class="option" onclick="wrong()">B. Tidak</div>
+  <div class="option" onclick="wrong()">C. Belum tentu</div>
+  <div class="option" onclick="wrong()">D. Tidak bisa disimpulkan</div>
+</div>
+
+<div class="wrap hidden" id="screen2">
+  <div class="wrong">SALAH.</div>
+  <div class="explain">
+    Hampir semua orang jawab A.<br><br>
+    Dan itu kelihatan benar.
+  </div>
+</div>
+
+<div class="wrap hidden" id="screen3">
+  <div class="explain">
+    Tapi kamu tidak sedang diuji karena hasilnya.<br><br>
+    Kamu diuji karena <b>cara berpikirmu.</b>
+  </div>
+</div>
+
+<div class="wrap hidden" id="screen4">
+  <div class="explain">
+    Ujian asli bukan soal hafalan.<br><br>
+    Tapi jebakan logika.
+  </div>
+</div>
+
+<div class="wrap hidden" id="screen5">
+  <div class="cta">
+    CBT seharusnya bukan cuma nilai.<br><br>
+    Tapi nunjukin<br>
+    <b>kenapa otakmu salah.</b><br><br>
+    Versi aslinya ada di bio.
+  </div>
+</div>
+
+<script>
+  function wrong() {
+    document.getElementById("screen1").classList.add("hidden");
+    document.getElementById("screen2").classList.remove("hidden");
+
+    setTimeout(() => {
+      document.getElementById("screen2").classList.add("hidden");
+      document.getElementById("screen3").classList.remove("hidden");
+    }, 2500);
+
+    setTimeout(() => {
+      document.getElementById("screen3").classList.add("hidden");
+      document.getElementById("screen4").classList.remove("hidden");
+    }, 5000);
+
+    setTimeout(() => {
+      document.getElementById("screen4").classList.add("hidden");
+      document.getElementById("screen5").classList.remove("hidden");
+    }, 7500);
+  }
+</script>
+
+</body>
+</html>
